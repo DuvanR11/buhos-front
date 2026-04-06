@@ -1,26 +1,23 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Eliminamos el import de tw-animate-css que estaba causando el crash */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Definimos la paleta de colores de Buhos nativamente para Tailwind v4 */
+@theme {
+  --color-buhos-bg: #0F172A;
+  --color-buhos-surface: #1E293B;
+  --color-buhos-primary: #7C3AED;
+  --color-buhos-accent: #F59E0B;
+  --color-buhos-text: #F8FAFC;
+  --color-buhos-muted: #94A3B8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Aplicamos el fondo y texto por defecto al cuerpo de la aplicación */
+@layer base {
+  body {
+    background-color: var(--color-buhos-bg);
+    color: var(--color-buhos-text);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
